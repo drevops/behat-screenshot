@@ -32,7 +32,7 @@
         "dantleech/gherkin-lint": "^0.2.4",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
         "dmore/behat-chrome-extension": "^1.5.0",
-        "dmore/chrome-mink-driver": "^2.11.2",
+        "dmore/chrome-mink-driver": "^2.11.3",
         "drevops/behat-phpserver": "^3.0.0",
         "drevops/phpcs-standard": "^0.7",
         "drupal/coder": "^9.0.1",
