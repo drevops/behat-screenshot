@@ -9,25 +9,23 @@ on:
       - main
       - 'feature/**'
   workflow_dispatch:
-    inputs:
-      enable_terminal:
-        type: boolean
-        description: 'Enable terminal session.'
-        required: false
-        default: false
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   test:
-    name: PHP ${{ matrix.php-versions }}, Behat ${{ matrix.behat }}, Deps ${{ matrix.deps }}
-    runs-on: ubuntu-latest
+    name: PHP ${{ matrix.php-versions }}, Behat ${{ matrix.behat }}, Deps ${{ matrix.deps }}, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    permissions:
+      contents: read
 
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ['8.3', '8.4', '8.5']
+        os:
+          - ubuntu-latest
+        php-versions: ['8.3', '8.4', '8.5', '8.6']
         behat: ['3', '4']
         deps: ['normal', 'lowest']
 
@@ -58,11 +56,12 @@ jobs:
           ini-values: pcov.directory=.
 
       - name: Install dependencies
+        shell: bash
         run: |
           if [ "${{ matrix.deps }}" == "lowest" ]; then
-            composer update --prefer-lowest --prefer-stable --with="behat/behat:^${{ matrix.behat }}"
+            composer update --no-scripts --prefer-lowest --prefer-stable --with="behat/behat:^${{ matrix.behat }}" ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
           else
-            composer update --with="behat/behat:^${{ matrix.behat }}"
+            composer update --no-scripts --with="behat/behat:^${{ matrix.behat }}" ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
           fi
 
       - name: Validate composer.json
@@ -71,7 +70,7 @@ jobs:
           composer normalize --dry-run
 
       - name: Check coding standards
-        if: matrix.php-versions == '8.3' && matrix.deps == 'normal'
+        if: matrix.php-versions == '8.3' && matrix.deps == 'normal' && matrix.os == 'ubuntu-latest'
         run: composer lint
         continue-on-error: ${{ vars.CI_LINT_IGNORE_FAILURE == '1' }}
 
@@ -95,14 +94,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: ${{github.job}}-logs-${{ matrix.php-versions }}-behat${{ matrix.behat }}-${{ matrix.deps }}
+          name: ${{github.job}}-logs-${{ matrix.php-versions }}-behat${{ matrix.behat }}-${{ matrix.deps }}-${{ matrix.os }}
           path: .logs
           include-hidden-files: true
           if-no-files-found: error
 
       - name: Upload test results to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        if: ${{ matrix.behat == '3' && matrix.deps == 'normal' && env.CODECOV_TOKEN != '' }}
+        if: ${{ matrix.behat == '3' && matrix.deps == 'normal' && matrix.os == 'ubuntu-latest' && env.CODECOV_TOKEN != '' }}
         with:
           files: .logs/junit.xml
           report_type: test_results
@@ -112,7 +111,7 @@ jobs:
 
       - name: Upload coverage report to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        if: ${{ matrix.behat == '3' && matrix.deps == 'normal' && env.CODECOV_TOKEN != '' }}
+        if: ${{ matrix.behat == '3' && matrix.deps == 'normal' && matrix.os == 'ubuntu-latest' && env.CODECOV_TOKEN != '' }}
         with:
           files: |
             .logs/coverage/behat/cobertura.xml
@@ -121,8 +120,3 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-
-      - name: Setup tmate session
-        if: ${{ !cancelled() && github.event.inputs.enable_terminal }}
-        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3
-        timeout-minutes: 15

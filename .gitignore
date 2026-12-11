@@ -4,7 +4,6 @@
 /.phpunit.cache
 /composer.lock
 /vendor
-/vendor-bin
 
 # Code coverage and test logs.
 /.logs
