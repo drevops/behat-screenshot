@@ -26,18 +26,18 @@
 
 Behat Screenshot is a Behat extension that saves the page your test is on as an HTML file and a PNG image. With a driver that can't capture images, such as BrowserKit, it writes the HTML file only.
 
-## Features
+## ✨ Features
 
-* Captures a screenshot with the `I save screenshot` step.
-* Captures the whole page with the `I save fullscreen screenshot` step.
-* Captures a screenshot when a step fails.
-* Captures a screenshot after every step, for the suite or for tagged scenarios.
-* Works with Selenium and headless Chrome drivers.
-* Saves screenshots to a directory you configure, and can purge it at the start of each run.
-* Adds the URL, feature, step and time to the HTML screenshot.
-* Records an animated GIF of a scenario from its per-step screenshots.
+* 📸 Captures a screenshot with the `I save screenshot` step.
+* 📜 Captures the whole page with the `I save fullscreen screenshot` step.
+* 🚨 Captures a screenshot when a step fails.
+* 🔁 Captures a screenshot after every step, for the suite or for tagged scenarios.
+* 🌐 Works with Selenium and headless Chrome drivers.
+* 📁 Saves screenshots to a directory you configure, and can purge it at the start of each run.
+* 🏷️ Adds the URL, feature, step and time to the HTML screenshot.
+* 🎞️ Records an animated GIF of a scenario from its per-step screenshots.
 
-## Installation
+## 📦 Installation
 
 To add the extension to your project, run:
 
@@ -52,16 +52,15 @@ The extension supports both Behat majors:
 | `^3.34.0` | `>=8.3` | `behat.php` or `behat.dist.php` |
 | `^4.0`    | `>=8.3` | `behat.php` or `behat.dist.php` |
 
-Composer installs Behat 3 by default, because the only Mink extension release that supports Behat 4 is `friends-of-behat/mink-extension` 3.0 alpha. To use Behat 4, require it together with that release:
+In a project without Behat, Composer installs Behat 4 with `friends-of-behat/mink-extension` 3.0, the Mink extension release that supports it. A project on Behat 3 keeps its Behat version. To move a Behat 3 project to Behat 4, update both packages together:
 
 ```shell
-composer require --dev \
+composer require --dev --with-all-dependencies \
   behat/behat:^4.0 \
-  friends-of-behat/mink-extension:^3.0@alpha \
-  drevops/behat-screenshot
+  friends-of-behat/mink-extension:^3.0
 ```
 
-## Usage
+## 🚀 Usage
 
 Behat 4 reads `behat.php`, or `behat.dist.php` when there is no `behat.php`. Behat 3 reads the same files, but a YAML configuration in the project root, such as `behat.yml`, takes precedence over them. On a Behat 3 project that keeps a root YAML configuration, add the same settings to its profile. `ScreenshotContext` captures through Mink, so add these settings to a profile that already registers `MinkExtension` with a driver session. To use the default options, add `ScreenshotContext` to your suite and register the extension:
 
@@ -120,7 +119,7 @@ return (new Config())->withProfile($profile);
 
 Register the extension by its full class name, which both Behat majors accept. Behat 3 also reads the short `DrevOps\BehatScreenshotExtension` name, but Behat 4 rejects it.
 
-The [options](#options) table describes every option, and [`behat.dist.php`](behat.dist.php) sets all of them.
+The [options](#-options) table describes every option, and [`behat.dist.php`](behat.dist.php) sets all of them.
 
 To capture a screenshot, add the `I save screenshot` step to a scenario:
 
@@ -278,7 +277,7 @@ $extension = new Extension(BehatScreenshotExtension::class, [
 
 The extension crops a frame larger than a cap to the top-left of the page, at its captured resolution. Each cap applies to its own axis, so `max_height` alone leaves every frame's width as captured. Both caps default to `0`, which leaves the size unbounded. The per-step PNG screenshots keep their full size, so the caps affect the GIF only.
 
-## Options
+## 🔧 Options
 
 The extension accepts the following options. The `animation.*` options go in the `animation` array:
 
@@ -327,7 +326,7 @@ To keep the URL tokens the same across environments that serve the site under di
 BEHAT_SCREENSHOT_TOKEN_HOST=example.com vendor/bin/behat
 ```
 
-## Auto-purge
+## 🧹 Auto-purge
 
 Screenshots from earlier runs stay in the screenshot directory by default. To remove them at the start of every run, set `purge` to `TRUE`:
 
@@ -343,7 +342,7 @@ To purge for 1 run, set the `BEHAT_SCREENSHOT_PURGE` environment variable to a t
 BEHAT_SCREENSHOT_PURGE=1 vendor/bin/behat
 ```
 
-## Additional information on screenshots
+## 📝 Additional information on screenshots
 
 To add the page's URL, feature, step and time to every HTML screenshot, list them in `info_types`. The information appears in the order listed, and the PNG image is unchanged:
 
@@ -382,11 +381,11 @@ public function beforeScenarioAddInfo(BeforeScenarioScope $scope): void {
 }
 ```
 
-## Contributing
+## 🤝 Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers local setup, linting, the tests, running the suites on Behat 4, the animated GIF profiler and adding a configuration option. [RELEASING.md](RELEASING.md) lists the steps to release a version.
 
-## Security
+## 🔒 Security
 
 To report a vulnerability privately, follow [SECURITY.md](SECURITY.md). It also lists the versions that get security fixes.
 
