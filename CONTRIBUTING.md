@@ -81,7 +81,7 @@ CI runs PHP 8.3, 8.4, 8.5 and 8.6 against Behat 3 and Behat 4, with `normal` and
 
 Jobs are named `PHP <version>, Behat <major>, Deps <dependencies>, <os>`, for example `PHP 8.4, Behat 4, Deps lowest, ubuntu-latest`. The `main` branch ruleset requires a status check named after every job. A change to the matrix or a job name needs the same change to the ruleset's required status checks.
 
-The `Audit` workflow scans the code with CodeQL and Semgrep on every pull request, and rates the repository with OpenSSF Scorecard on `main`.
+The `Audit` workflow scans the code with CodeQL and Semgrep and rates the repository with OpenSSF Scorecard on every pull request and on `main`. It publishes the Scorecard result from `main` only.
 
 ### Profiling animated GIF assembly
 
@@ -123,15 +123,24 @@ These tests fail until the option is wired through:
 
 ## Submit a change
 
+Report a bug or request a feature in [GitHub issues](https://github.com/drevops/behat-screenshot/issues). To report a vulnerability, follow [`SECURITY.md`](SECURITY.md) instead of opening an issue or a pull request.
+
 Follow these rules for every pull request:
 
 - Open the pull request against `main`.
 - Add tests with every feature and every bug fix. A test for a bug fix fails without the fix.
-- Make every check on the pull request pass. The `main` branch ruleset blocks the merge until they do.
+- Run `composer lint` and `composer test` before you open the pull request, and fix what they report.
+- Make every required check pass. The `main` branch ruleset blocks the merge until they do.
 
-The checks come from the `Test` and `Audit` workflows.
+The ruleset requires these checks:
 
-To report a security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a pull request.
+- Every job of the `Test` workflow, named as [Continuous integration](#continuous-integration) describes
+- **Audit** and **Security** from the `Audit` workflow
+- **CodeQL** and **Semgrep OSS**, which code scanning reports for the results of the **Security** job
+- **Assign author** from the `Auto Author Assign` workflow
+- **codecov/patch** and **codecov/project**, which Codecov reports after the coverage upload
+
+The ruleset also blocks a merge when CodeQL or Semgrep finds a new error or a new high or critical security alert.
 
 ## Maintain the project
 
