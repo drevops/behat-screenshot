@@ -1,7 +1,7 @@
 {
     "name": "drevops/behat-screenshot",
     "description": "Behat extension and step definitions to create HTML and image screenshots on demand or when tests fail",
-    "license": "GPL-2.0-or-later",
+    "license": "GPL-3.0-or-later",
     "type": "library",
     "authors": [
         {
