@@ -15,7 +15,10 @@ Security fixes go into the latest `3.x` release only. Before you report an issue
 
 ## Report a vulnerability
 
-Report a vulnerability privately, so it stays hidden until a fix is out. Open a [private security advisory](https://github.com/drevops/behat-screenshot/security/advisories/new). The same form opens from **Report a vulnerability** on the repository's **Security** tab.
+Report a vulnerability privately, so it stays hidden until a fix is out. Use 1 of these channels:
+
+- Open a [private security advisory](https://github.com/drevops/behat-screenshot/security/advisories/new). The same form opens from **Report a vulnerability** on the repository's **Security** tab.
+- Email the details to [alex@drevops.com](mailto:alex@drevops.com).
 
 Keep the details out of public issues, pull requests and discussions.
 
