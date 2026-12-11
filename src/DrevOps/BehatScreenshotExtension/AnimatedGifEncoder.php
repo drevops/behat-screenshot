@@ -179,7 +179,7 @@ class AnimatedGifEncoder implements \Countable {
   }
 
   /**
-   * Render the added frames into one animated GIF89a stream.
+   * Render the added frames into 1 animated GIF89a stream.
    *
    * @param int $frame_delay
    *   Delay between frames, in milliseconds.
@@ -283,10 +283,10 @@ class AnimatedGifEncoder implements \Countable {
    *   Logical screen height, in pixels.
    *
    * @return string
-   *   Logical Screen Descriptor followed by a two-entry global colour table.
+   *   Logical Screen Descriptor followed by a 2-entry global colour table.
    */
   protected function makeScreenDescriptor(int $width, int $height): string {
-    // Global colour table present, 8-bit colour resolution, two entries. Each
+    // Global colour table present, 8-bit colour resolution, 2 entries. Each
     // frame carries its own local colour table, so the global one only gives
     // the background colour index a value to point at.
     $packed = chr(0xF0);
@@ -372,7 +372,7 @@ class AnimatedGifEncoder implements \Countable {
    * Calculate the colour table size, in bytes, for a packed field.
    *
    * @param int $packed
-   *   Packed field whose low three bits encode the colour table size.
+   *   Packed field whose low 3 bits encode the colour table size.
    *
    * @return int
    *   Number of bytes occupied by the colour table.

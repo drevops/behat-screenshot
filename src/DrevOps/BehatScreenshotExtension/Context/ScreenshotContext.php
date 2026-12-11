@@ -341,7 +341,7 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
     $filename = isset($config['filename']) && is_scalar($config['filename']) ? (string) $config['filename'] : NULL;
     $is_failed = isset($config['is_failed']) && is_scalar($config['is_failed']) && $config['is_failed'];
 
-    // Both filenames use one timestamp, so the HTML and PNG files still share
+    // Both filenames use 1 timestamp, so the HTML and PNG files still share
     // a name when the capture crosses a second boundary.
     $timestamp = $this->getCurrentTime();
 
@@ -372,6 +372,7 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
     catch (UnsupportedDriverActionException) {
       return;
     }
+
     // @codeCoverageIgnoreEnd
     $filename_png = $this->makeFilename('png', $timestamp, $filename, $is_failed);
     $this->writeScreenshotContent($filename_png, $content);
@@ -539,10 +540,8 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
       ");
 
       if (!empty($original_dimensions) && is_array($original_dimensions)) {
-        $original_width = isset($original_dimensions['width']) && is_numeric($original_dimensions['width'])
-          ? (int) $original_dimensions['width'] : self::DEFAULT_WINDOW_WIDTH;
-        $original_height = isset($original_dimensions['height']) && is_numeric($original_dimensions['height'])
-          ? (int) $original_dimensions['height'] : self::DEFAULT_WINDOW_HEIGHT;
+        $original_width = isset($original_dimensions['width']) && is_numeric($original_dimensions['width']) ? (int) $original_dimensions['width'] : self::DEFAULT_WINDOW_WIDTH;
+        $original_height = isset($original_dimensions['height']) && is_numeric($original_dimensions['height']) ? (int) $original_dimensions['height'] : self::DEFAULT_WINDOW_HEIGHT;
       }
     }
     catch (\Exception) {

@@ -141,8 +141,8 @@ class AnimatedGifEncoderTest extends TestCase {
     $mixed = (new AnimatedGifEncoder())->encode([$tall, $short, $short, $short, $short], 100);
     $uniform = (new AnimatedGifEncoder())->encode([$tall, $tall, $tall, $tall, $tall], 100);
 
-    // The four small frames are encoded at 20x20 rather than padded to
-    // 400x400, so the mixed animation costs about one large frame.
+    // The 4 small frames are encoded at 20x20 rather than padded to
+    // 400x400, so the mixed animation costs about 1 large frame.
     $this->assertLessThan(intdiv(strlen($uniform), 3), strlen($mixed));
   }
 
@@ -403,7 +403,7 @@ class AnimatedGifEncoderTest extends TestCase {
   }
 
   public static function dataProviderReadExtensionBlocksFindsDescriptorAndTransparency(): array {
-    // The header with its two-entry global colour table takes 19 bytes, a
+    // The header with its 2-entry global colour table takes 19 bytes, a
     // Graphic Control Extension 8 bytes and the comment extension 7 bytes.
     $header = 'GIF89a' . pack('vv', 1, 1) . "\x80\x00\x00\x00\x00\x00\xFF\xFF\xFF";
     $image = "\x2C" . pack('vvvv', 0, 0, 1, 1) . "\x00\x02\x02\x44\x01\x00\x3B";
@@ -645,7 +645,7 @@ class AnimatedGifEncoderTest extends TestCase {
   }
 
   /**
-   * Assert two colours match within a tolerance to allow for GIF quantisation.
+   * Assert 2 colours match within a tolerance to allow for GIF quantisation.
    *
    * @param array<int,int> $expected
    *   Expected red, green and blue components.

@@ -2,7 +2,7 @@
 
 Follow this guide to set up the project, run its checks and tests and add a configuration option. To release a version, follow [`RELEASING.md`](RELEASING.md).
 
-## Setup
+## 🧰 Setup
 
 To install the dependencies:
 
@@ -10,7 +10,7 @@ To install the dependencies:
 composer install
 ```
 
-## Linting
+## 🔍 Linting
 
 To check or fix the code, run:
 
@@ -19,7 +19,7 @@ composer lint      # Check standards, run static analysis, lint feature files.
 composer lint-fix  # Apply the fixes Rector and PHPCBF can make automatically.
 ```
 
-## Tests
+## 🧪 Tests
 
 To run the unit tests, run:
 
@@ -63,7 +63,7 @@ The suite runs in strict mode, so a step without a matching definition fails the
 
 Both Behat majors read the suite configuration from `behat.php`, so suite changes go there. The steps of the `@behatcli` scenarios write a `behat.php` and run a second Behat process with it.
 
-`composer.json` already allows the Mink extension 3.0 alpha that Behat 4 needs. To run the suites on Behat 4:
+`composer.json` allows the Mink extension 3.0 release that Behat 4 needs. To run the suites on Behat 4:
 
 ```shell
 composer update --with=behat/behat:^4
@@ -101,7 +101,7 @@ BEHAT_SCREENSHOT_PROFILE_STEPS=10,20 composer profile  # Profile other lengths.
 
 The profiler prints the report and writes it to `.logs/profile/animation-assembly.txt`.
 
-## Adding a configuration option
+## ➕ Adding a configuration option
 
 To add an option:
 
@@ -121,7 +121,7 @@ These tests fail until the option is wired through:
 - `BehatDistConfigTest` fails until `behat.dist.php` sets the new option.
 - `EnvironmentVariableNamingTest` fails when a class passes `getenv()` anything other than 1 of its own `ENV_*` constants. Add the new variable to the test's `ScreenshotContextInitializer` dataset.
 
-## Submit a change
+## 📬 Submit a change
 
 Report a bug or request a feature in [GitHub issues](https://github.com/drevops/behat-screenshot/issues). To report a vulnerability, follow [`SECURITY.md`](SECURITY.md) instead of opening an issue or a pull request.
 
@@ -142,7 +142,7 @@ The ruleset requires these checks:
 
 The ruleset also blocks a merge when CodeQL or Semgrep finds a new error or a new high or critical security alert.
 
-## Maintain the project
+## 🧭 Maintain the project
 
 Only the project's maintainers need the steps in this section.
 

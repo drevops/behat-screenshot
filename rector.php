@@ -20,7 +20,6 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
 use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 return RectorConfig::configure()
   ->withPaths([
@@ -34,9 +33,6 @@ return RectorConfig::configure()
     typeDeclarations: TRUE,
     instanceOf: TRUE,
   )
-  ->withRules([
-    SafeDeclareStrictTypesRector::class,
-  ])
   ->withSkip([
     // Rules added by Rector's rule sets.
     CatchExceptionNameMatchingTypeRector::class,
