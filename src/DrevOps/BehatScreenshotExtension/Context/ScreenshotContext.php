@@ -372,6 +372,7 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
     catch (UnsupportedDriverActionException) {
       return;
     }
+
     // @codeCoverageIgnoreEnd
     $filename_png = $this->makeFilename('png', $timestamp, $filename, $is_failed);
     $this->writeScreenshotContent($filename_png, $content);
@@ -539,10 +540,8 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
       ");
 
       if (!empty($original_dimensions) && is_array($original_dimensions)) {
-        $original_width = isset($original_dimensions['width']) && is_numeric($original_dimensions['width'])
-          ? (int) $original_dimensions['width'] : self::DEFAULT_WINDOW_WIDTH;
-        $original_height = isset($original_dimensions['height']) && is_numeric($original_dimensions['height'])
-          ? (int) $original_dimensions['height'] : self::DEFAULT_WINDOW_HEIGHT;
+        $original_width = isset($original_dimensions['width']) && is_numeric($original_dimensions['width']) ? (int) $original_dimensions['width'] : self::DEFAULT_WINDOW_WIDTH;
+        $original_height = isset($original_dimensions['height']) && is_numeric($original_dimensions['height']) ? (int) $original_dimensions['height'] : self::DEFAULT_WINDOW_HEIGHT;
       }
     }
     catch (\Exception) {
