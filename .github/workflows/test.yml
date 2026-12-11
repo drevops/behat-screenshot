@@ -57,11 +57,15 @@ jobs:
 
       - name: Install dependencies
         shell: bash
+        env:
+          BEHAT_MAJOR: ${{ matrix.behat }}
+          DEPS: ${{ matrix.deps }}
+          PLATFORM_REQ: ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
         run: |
-          if [ "${{ matrix.deps }}" == "lowest" ]; then
-            composer update --no-scripts --prefer-lowest --prefer-stable --with="behat/behat:^${{ matrix.behat }}" ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
+          if [ "${DEPS}" == "lowest" ]; then
+            composer update --no-scripts --prefer-lowest --prefer-stable --with="behat/behat:^${BEHAT_MAJOR}" ${PLATFORM_REQ:+"${PLATFORM_REQ}"}
           else
-            composer update --no-scripts --with="behat/behat:^${{ matrix.behat }}" ${{ (matrix.php-versions == '8.5' || matrix.php-versions == '8.6') && '--ignore-platform-req=php+' || '' }}
+            composer update --no-scripts --with="behat/behat:^${BEHAT_MAJOR}" ${PLATFORM_REQ:+"${PLATFORM_REQ}"}
           fi
 
       - name: Validate composer.json
