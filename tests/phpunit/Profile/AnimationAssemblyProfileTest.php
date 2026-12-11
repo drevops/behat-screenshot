@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * handler that builds the GIF are timed separately.
  *
  * Each run is measured twice: with every frame at viewport height, and with
- * one very long page among them. Comparing the two isolates the cost of a
+ * 1 very long page among them. Comparing the two isolates the cost of a
  * single tall capture from the cost inherent to encoding that many frames.
  *
  * Step counts can be overridden with BEHAT_SCREENSHOT_PROFILE_STEPS, e.g.
@@ -122,7 +122,7 @@ class AnimationAssemblyProfileTest extends TestCase {
     $this->writeReport(implode("\n", $report) . "\n");
 
     // The timings are meaningful only if each scenario produced an animation.
-    // An assertion comparing two timings would be nondeterministic, so the
+    // An assertion comparing 2 timings would be nondeterministic, so the
     // report shows the comparison instead.
     foreach ($rows as $by_step) {
       foreach ($by_step as $row) {
@@ -132,7 +132,7 @@ class AnimationAssemblyProfileTest extends TestCase {
   }
 
   /**
-   * Run one scenario and measure it.
+   * Run 1 scenario and measure it.
    *
    * @param int $steps
    *   Number of steps in the scenario.
@@ -190,7 +190,7 @@ class AnimationAssemblyProfileTest extends TestCase {
   }
 
   /**
-   * Format one measured run as a report row.
+   * Format 1 measured run as a report row.
    *
    * @param array<string,float|int> $row
    *   Measurements for the run.

@@ -165,7 +165,7 @@ trait GifParserTrait {
    * Calculate the colour table size, in bytes, for a packed field.
    *
    * @param int $packed
-   *   Packed field whose low three bits encode the colour table size.
+   *   Packed field whose low 3 bits encode the colour table size.
    *
    * @return int
    *   Number of bytes occupied by the colour table.

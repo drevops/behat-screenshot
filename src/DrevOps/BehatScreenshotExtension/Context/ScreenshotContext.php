@@ -341,7 +341,7 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
     $filename = isset($config['filename']) && is_scalar($config['filename']) ? (string) $config['filename'] : NULL;
     $is_failed = isset($config['is_failed']) && is_scalar($config['is_failed']) && $config['is_failed'];
 
-    // Both filenames use one timestamp, so the HTML and PNG files still share
+    // Both filenames use 1 timestamp, so the HTML and PNG files still share
     // a name when the capture crosses a second boundary.
     $timestamp = $this->getCurrentTime();
 
