@@ -40,14 +40,6 @@
             "matchPackageNames": ["*"],
             "groupName": "all dependencies",
             "groupSlug": "all"
-        },
-        {
-            "matchManagers": ["composer"],
-            "matchFileNames": ["composer.json"],
-            "matchDepTypes": ["require"],
-            "groupName": "runtime dependencies",
-            "groupSlug": "runtime",
-            "automerge": false
         }
     ]
 }
