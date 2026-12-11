@@ -3,7 +3,6 @@
 /.claude           export-ignore
 /.editorconfig     export-ignore
 /.gitattributes    export-ignore
-/.github           export-ignore
 /.gitignore        export-ignore
 /CLAUDE.md         export-ignore
 /behat.php         export-ignore
@@ -14,5 +13,4 @@
 /phpstan.neon      export-ignore
 /phpunit.xml       export-ignore
 /rector.php        export-ignore
-/renovate.json     export-ignore
 /tests             export-ignore

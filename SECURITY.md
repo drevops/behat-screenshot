@@ -1,25 +1,43 @@
-# Security Policy
+# Security policy
+
+Follow this page to report a security issue in this project.
 
 ## Supported versions
 
-Security fixes are released for the latest `2.x` version. Earlier release lines no longer receive updates.
+Security fixes go into the latest `3.x` release only. Before you report an issue, confirm that it affects the latest release or `main`.
 
 | Version | Supported |
 |---------|-----------|
-| 2.x     | Yes       |
+| 3.x     | Yes       |
+| 2.x     | No        |
 | 1.x     | No        |
 | 0.x     | No        |
 
-## Reporting a vulnerability
+## Report a vulnerability
 
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/drevops/behat-screenshot/security/advisories/new). Do not open a public issue for a security report.
+Report a vulnerability privately, so it stays hidden until a fix is out. Open a [private security advisory](https://github.com/drevops/behat-screenshot/security/advisories/new). The same form opens from **Report a vulnerability** on the repository's **Security** tab.
 
-Include the affected version, the steps to reproduce, and the impact you expect. A proof of concept helps but is not required.
+Keep the details out of public issues, pull requests and discussions.
 
-You can expect an initial response within 7 days. Once a report is confirmed, a fix and an advisory are published together, crediting you unless you ask otherwise.
+Include the following in your report:
+
+- The affected version, or the commit on `main`
+- What an attacker can do with the issue
+- The steps to reproduce it, with a proof of concept when you have one
+- Any fix or workaround you know of
+
+## What happens after you report
+
+We reply to every report within 7 days. After we confirm the issue, we agree a disclosure date with you and prepare the fix in a private fork.
+
+We disclose the issue in a GitHub security advisory, published with the release that fixes it. The advisory credits you unless you ask to stay anonymous. It carries a CVE identifier when the issue needs one.
 
 ## Scope
 
-This package is a development dependency that captures screenshots during Behat test runs. It reads the page content exposed by the Mink driver, writes files into a configured directory, and deletes files from that directory when `purge` is enabled. It executes no external commands.
+This package is a development dependency that captures screenshots during Behat test runs. It reads the page content exposed by the Mink driver and writes files into a configured directory. It deletes files from that directory when `purge` is enabled, and it runs no external commands.
 
-In scope: token expansion producing unsafe file paths, writes or deletions escaping the configured directory, and captured content reaching unintended locations.
+These issues are in scope:
+
+- Token expansion producing unsafe file paths
+- Writes or deletions escaping the configured directory
+- Captured content reaching unintended locations

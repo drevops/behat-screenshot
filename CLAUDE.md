@@ -37,8 +37,27 @@ See `CONTRIBUTING.md` for the BDD test suite and the animation profiler.
 
 ### Continuous Integration
 
-- `.github/workflows/test.yml` runs PHP 8.3, 8.4 and 8.5 against Behat 3 and Behat 4 with `normal` and `lowest` dependencies
-- Jobs are named `PHP <version>, Behat <major>, Deps <dependencies>`, and the `main` branch ruleset requires every job by that name, so a change to the matrix or the job name needs the same change to the ruleset
+- `.github/workflows/test.yml` runs PHP 8.3, 8.4, 8.5 and 8.6 against Behat 3 and Behat 4 with `normal` and `lowest` dependencies
+- Jobs are named `PHP <version>, Behat <major>, Deps <dependencies>, <os>`, and the `main` branch ruleset requires every job by that name, so a change to the matrix or the job name needs the same change to the ruleset
+- Every workflow starts from `permissions: {}` and grants each job only the permissions it needs; Composer installs run with `--no-scripts`
+- `.github/workflows/audit.yml` runs OpenSSF Scorecard, CodeQL and Semgrep; results appear under **Security > Code scanning**
+
+### Release a version
+
+`RELEASING.md` describes how to release the project. When asked to release a version, follow it. Update it in the same change as any release workflow.
+
+### Update from the template
+
+This project was created from the Scaffold template. When asked to "update scaffold", fetch the updater skill into the git-ignored `.claude/skills/` directory, then invoke the `update-consumer-scaffold` skill and follow its steps:
+
+```bash
+mkdir -p .claude/skills/update-consumer-scaffold
+curl -sSL https://raw.githubusercontent.com/AlexSkrypnyk/scaffold/main/.scaffold/skills/update-consumer-scaffold/SKILL.md -o .claude/skills/update-consumer-scaffold/SKILL.md
+```
+
+### Configure the GitHub repository
+
+When asked to configure the GitHub repository (settings, labels, security settings or rulesets), run `curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github` in the project root. It needs GitHub CLI and a token in `SCAFFOLD_GITHUB_TOKEN`, leaves the project files untouched, and prints the changes without making them when given `--dry-run`.
 
 ## Code Structure
 

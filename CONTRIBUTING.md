@@ -1,6 +1,6 @@
 # Contributing
 
-Follow this guide to set up the project, run its checks and tests and add a configuration option.
+Follow this guide to set up the project, run its checks and tests and add a configuration option. To release a version, follow [`RELEASING.md`](RELEASING.md).
 
 ## Setup
 
@@ -77,9 +77,11 @@ Behat 4 ignores docblock annotations, so declare hooks and step definitions with
 
 ### Continuous integration
 
-CI runs PHP 8.3, 8.4 and 8.5 against Behat 3 and Behat 4, with `normal` and `lowest` dependencies. Each job installs its Behat major with `composer update --with="behat/behat:^3"` or `--with="behat/behat:^4"`. Composer combines that `--with` constraint with the one in `composer.json`, so the `lowest` jobs still start from the `composer.json` minimums.
+CI runs PHP 8.3, 8.4, 8.5 and 8.6 against Behat 3 and Behat 4, with `normal` and `lowest` dependencies. Each job installs its Behat major with `composer update --with="behat/behat:^3"` or `--with="behat/behat:^4"`. Composer combines that `--with` constraint with the one in `composer.json`, so the `lowest` jobs still start from the `composer.json` minimums. The PHP 8.5 and 8.6 jobs add `--ignore-platform-req=php+`, so a dependency with an upper PHP bound below that version still installs.
 
-Jobs are named `PHP <version>, Behat <major>, Deps <dependencies>`, for example `PHP 8.4, Behat 4, Deps lowest`. The `main` branch ruleset requires a status check named after every job. A change to the matrix or a job name needs the same change to the ruleset's required status checks.
+Jobs are named `PHP <version>, Behat <major>, Deps <dependencies>, <os>`, for example `PHP 8.4, Behat 4, Deps lowest, ubuntu-latest`. The `main` branch ruleset requires a status check named after every job. A change to the matrix or a job name needs the same change to the ruleset's required status checks.
+
+The `Audit` workflow scans the code with CodeQL and Semgrep on every pull request, and rates the repository with OpenSSF Scorecard on `main`.
 
 ### Profiling animated GIF assembly
 
@@ -118,3 +120,35 @@ These tests fail until the option is wired through:
 - `BehatScreenshotExtensionTest` asserts the count of top-level options, so raise that count for a new top-level option.
 - `BehatDistConfigTest` fails until `behat.dist.php` sets the new option.
 - `EnvironmentVariableNamingTest` fails when a class passes `getenv()` anything other than 1 of its own `ENV_*` constants. Add the new variable to the test's `ScreenshotContextInitializer` dataset.
+
+## Submit a change
+
+Follow these rules for every pull request:
+
+- Open the pull request against `main`.
+- Add tests with every feature and every bug fix. A test for a bug fix fails without the fix.
+- Make every check on the pull request pass. The `main` branch ruleset blocks the merge until they do.
+
+The checks come from the `Test` and `Audit` workflows.
+
+To report a security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a pull request.
+
+## Maintain the project
+
+Only the project's maintainers need the steps in this section.
+
+### Update from the template
+
+To pull the latest infrastructure from the Scaffold template into this project, ask Claude Code to "update scaffold". Claude Code follows the instructions in [`CLAUDE.md`](CLAUDE.md).
+
+### Configure the GitHub repository
+
+To apply the Scaffold repository settings, labels, security settings and rulesets to this project's GitHub repository, run the following command in the project's root directory:
+
+```bash
+curl -fsSL https://getscaffold.dev/install.sh | bash -s -- github
+```
+
+The command needs [GitHub CLI](https://cli.github.com) and a GitHub token in `SCAFFOLD_GITHUB_TOKEN`. The [GitHub repository setup](https://getscaffold.dev/github) page lists the permissions the token needs. Add `--dry-run` to print the changes without making them.
+
+After the repository is configured, follow [Harden your project](https://getscaffold.dev/harden) for the security steps that only the project's owner can take, such as earning the OpenSSF Best Practices badge.

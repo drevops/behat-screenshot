@@ -14,6 +14,10 @@
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/drevops/behat-screenshot)
 ![LICENSE](https://img.shields.io/github/license/drevops/behat-screenshot)
 ![Renovate](https://img.shields.io/badge/renovate-enabled-green?logo=renovatebot)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/drevops/behat-screenshot/badge)](https://scorecard.dev/viewer/?uri=github.com/drevops/behat-screenshot)
+<!-- To show the OpenSSF Best Practices badge, register the project at https://www.bestpractices.dev, replace PROJECT_ID with its ID and move the badge out of this comment.
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/PROJECT_ID/badge)](https://www.bestpractices.dev/projects/PROJECT_ID)
+-->
 
 [![Total Downloads](https://poser.pugx.org/drevops/behat-screenshot/downloads)](https://packagist.org/packages/drevops/behat-screenshot)
 
@@ -382,7 +386,11 @@ public function beforeScenarioAddInfo(BeforeScenarioScope $scope): void {
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers local setup, linting, the tests, running the suites on Behat 4, the animated GIF profiler and adding a configuration option.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers local setup, linting, the tests, running the suites on Behat 4, the animated GIF profiler and adding a configuration option. [RELEASING.md](RELEASING.md) lists the steps to release a version.
+
+## Security
+
+To report a vulnerability privately, follow [SECURITY.md](SECURITY.md). It also lists the versions that get security fixes.
 
 ---
 _This repository was created using the [Scaffold](https://getscaffold.dev/) project template_

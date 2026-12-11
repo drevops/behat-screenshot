@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(composer:*)",
+      "Bash(composer install)",
+      "Bash(composer lint)",
+      "Bash(composer lint-fix)",
+      "Bash(composer profile)",
+      "Bash(composer test)",
+      "Bash(composer test-bdd)",
+      "Bash(composer test-coverage)",
       "Bash(./vendor/bin/phpcs:*)",
       "Bash(./vendor/bin/phpcbf:*)",
       "Bash(./vendor/bin/phpstan:*)",
