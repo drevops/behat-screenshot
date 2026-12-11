@@ -123,15 +123,21 @@ These tests fail until the option is wired through:
 
 ## Submit a change
 
+Report a bug or request a feature in [GitHub issues](https://github.com/drevops/behat-screenshot/issues). To report a vulnerability, follow [`SECURITY.md`](SECURITY.md) instead of opening an issue or a pull request.
+
 Follow these rules for every pull request:
 
 - Open the pull request against `main`.
 - Add tests with every feature and every bug fix. A test for a bug fix fails without the fix.
-- Make every check on the pull request pass. The `main` branch ruleset blocks the merge until they do.
+- Run `composer lint` and `composer test` before you open the pull request, and fix what they report.
+- Make every required check pass. The `main` branch ruleset blocks the merge until they do.
 
-The checks come from the `Test` and `Audit` workflows.
+The ruleset requires these checks:
 
-To report a security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a pull request.
+- Every job of the `Test` workflow, named as [Continuous integration](#continuous-integration) describes
+- **Audit** and **Security** from the `Audit` workflow. **Audit** skips pull requests and passes as skipped.
+
+The ruleset also blocks a merge when CodeQL or Semgrep finds a new error or a new high or critical security alert.
 
 ## Maintain the project
 
