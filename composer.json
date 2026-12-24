@@ -28,7 +28,7 @@
         "symfony/http-client": "^7.4 || ^8.0"
     },
     "require-dev": {
-        "behat/mink-browserkit-driver": "^2.3",
+        "behat/mink-browserkit-driver": "^2.3.1",
         "composer": ">=2.11.0",
         "dantleech/gherkin-lint": "^0.2.4",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
