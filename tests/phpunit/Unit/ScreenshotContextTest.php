@@ -21,6 +21,7 @@ use Behat\Testwork\Hook\Call\RuntimeHook;
 use Behat\Testwork\Suite\GenericSuite;
 use DrevOps\BehatScreenshotExtension\Context\ScreenshotAwareContextInterface;
 use DrevOps\BehatScreenshotExtension\Context\ScreenshotContext;
+use DrevOps\BehatScreenshotExtension\ServiceContainer\BehatScreenshotExtension;
 use DrevOps\BehatScreenshotExtension\Tests\Traits\BehatScopeTrait;
 use DrevOps\BehatScreenshotExtension\Tests\Traits\EnvironmentVariableTrait;
 use DrevOps\BehatScreenshotExtension\Tests\Traits\ReflectionTrait;
@@ -184,7 +185,7 @@ class ScreenshotContextTest extends TestCase {
     $this->expectException(\RuntimeException::class);
     $this->expectExceptionMessage(sprintf(
       'Screenshot configuration has not been set on %s.'
-      . ' Enable the DrevOps\BehatScreenshotExtension\ServiceContainer\BehatScreenshotExtension extension in the Behat configuration.',
+      . ' Enable the ' . BehatScreenshotExtension::class . ' extension in the Behat configuration.',
       ScreenshotContext::class,
     ));
 
