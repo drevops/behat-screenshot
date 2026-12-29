@@ -20,6 +20,7 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use DrevOps\BehatScreenshotExtension\AnimatedGifEncoder;
 use DrevOps\BehatScreenshotExtension\ScreenshotConfig;
+use DrevOps\BehatScreenshotExtension\ServiceContainer\BehatScreenshotExtension;
 use DrevOps\BehatScreenshotExtension\Tokenizer;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -144,7 +145,7 @@ class ScreenshotContext extends RawMinkContext implements ScreenshotAwareContext
     if (!isset($this->screenshotConfig)) {
       throw new \RuntimeException(sprintf(
         'Screenshot configuration has not been set on %s.'
-        . ' Enable the DrevOps\BehatScreenshotExtension\ServiceContainer\BehatScreenshotExtension extension in the Behat configuration.',
+        . ' Enable the ' . BehatScreenshotExtension::class . ' extension in the Behat configuration.',
         static::class,
       ));
     }
